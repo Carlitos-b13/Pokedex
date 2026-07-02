@@ -1,0 +1,53 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>list-pokemons</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-grid>
+
+    <ion-row *ngFor="let pokemon of pokemons">
+
+      <ion-col size="12">
+
+        <ion-card>
+
+          <ion-card-content>
+
+            <ion-row class="ion-align-items-center">
+
+              <ion-col size="3">
+                <ion-img [src]="pokemon.sprite"></ion-img>
+              </ion-col>
+
+              <ion-col size="4">
+                <ion-text class="ion-text-capitalize">
+                  {{ pokemon.name }}
+                </ion-text>
+              </ion-col>
+
+              <ion-col size="2">
+                <ion-img [src]="'assets/img/' + pokemon.type1 + '.gif'"></ion-img>
+              </ion-col>
+
+              @if (pokemon.type2) {
+                <ion-col size="2">
+                  <ion-img [src]="'assets/img/' + pokemon.type2 + '.gif'"></ion-img>
+                </ion-col>
+              }
+
+            </ion-row>
+
+          </ion-card-content>
+
+        </ion-card>
+
+      </ion-col>
+
+    </ion-row>
+
+  </ion-grid>
+
+</ion-content>
